@@ -1,0 +1,28 @@
+const { Client, GatewayIntentBits } = require('discord.js');
+
+const client = new Client({
+  intents: [
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildMessages,
+    GatewayIntentBits.MessageContent
+  ]
+});
+
+// BURAYA GIF LINKINI KOY
+const GIF_URL = "https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif";
+
+client.once('ready', () => {
+  console.log(`${client.user.tag} aktif!`);
+});
+
+client.on('messageCreate', async (message) => {
+  if (message.author.bot) return;
+
+  // Seni etiketleyince GIF atsın
+  if (message.mentions.users.has(client.user.id)) {
+    message.channel.send(GIF_URL);
+  }
+});
+
+// BURAYA DISCORD TOKENİNİ KOY
+client.login("TOKENİN");
